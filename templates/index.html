@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendation System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6d2ea823d0.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="glass-card">
+
+        <h1>
+            <i class="fa-solid fa-robot"></i>
+            AI Recommendation System
+        </h1>
+
+        <p class="subtitle">
+            Get smart recommendations based on your selected course.
+        </p>
+
+        <form action="/recommend" method="POST">
+
+            <label>Select Course</label>
+
+            <select name="item" required>
+
+                <option value="">Choose Course</option>
+
+                {% for title in titles %}
+
+                <option value="{{ title }}"
+                    {% if selected_item == title %}
+                    selected
+                    {% endif %}>
+                    {{ title }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Recommend
+
+            </button>
+
+        </form>
+
+        {% if recommendations %}
+
+        <div class="results">
+
+            <h2>
+                Recommended Courses
+            </h2>
+
+            {% for item in recommendations %}
+
+            <div class="card">
+
+                <h3>{{ item.title }}</h3>
+
+                <p>{{ item.description }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
