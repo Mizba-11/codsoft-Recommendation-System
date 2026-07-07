@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🤖 AI Recommendation System
 
 A modern **AI Recommendation System** built using **Python, Flask, HTML, CSS, JavaScript, and Machine Learning**. This project recommends similar courses based on the selected course using **TF-IDF Vectorization** and **Cosine Similarity**.
@@ -147,3 +148,6 @@ AI & Web Development Enthusiast
 ## 📄 License
 
 This project is created for educational and internship purposes.
+=======
+# codsoft-Recommendation-System
+>>>>>>> 974497f27580ae49ab57df2dbe3ba93d6121d007
